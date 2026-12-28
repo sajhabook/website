@@ -19,7 +19,7 @@ export type BusinessType =
   | "both"
   | "other";
 export type SalonRole = "owner" | "manager" | "receptionist" | "staff";
-export type MemberStatus = "active" | "invited" | "inactive";
+export type MemberStatus = "pending" | "active" | "suspended" | "left" | "inactive";
 export type SalonStatus = "trial" | "active" | "suspended" | "deactivated";
 export type PlanId = string;
 export type WhatsAppStatus =
