@@ -30,12 +30,6 @@ export default defineConfig(() => {
       dedupe: ["react", "react-dom"],
     },
     server: {
-      proxy: {
-        "/api": {
-          target: process.env.VITE_API_PROXY_TARGET || "http://localhost:3000",
-          changeOrigin: true,
-        },
-      },
       hmr: process.env.DISABLE_HMR !== "true",
       watch: process.env.DISABLE_HMR === "true" ? null : {},
     },
