@@ -105,7 +105,7 @@ export function PublicBookingPage() {
     const pending = pendingRaw
       ? (JSON.parse(pendingRaw) as {
           bookingId?: string;
-          salonId?: string;
+          businessId?: string;
           depositAmountNpr?: number;
         })
       : {};
@@ -113,7 +113,7 @@ export function PublicBookingPage() {
 
     const gateway: "esewa" | "khalti" = esewaData ? "esewa" : "khalti";
     void verifyBookingDepositPayment(slug, pending.bookingId, {
-      salonId: pending.salonId || catalog.salonId,
+      businessId: pending.businessId || catalog.businessId,
       gateway,
       depositAmountNpr: pending.depositAmountNpr || 100,
       data: esewaData || undefined,
@@ -251,7 +251,7 @@ export function PublicBookingPage() {
     setSubmitting(true);
     try {
       const refId = await submitOnlineBookingRequest({
-        salonId: catalog.salonId,
+        businessId: catalog.businessId,
         slug: catalog.slug,
         serviceIds: selectedServices.map((s) => s.id),
         serviceNames: selectedServices.map((s) => s.name),
@@ -410,12 +410,12 @@ export function PublicBookingPage() {
                             "sajha_pending_booking_deposit",
                             JSON.stringify({
                               bookingId: referenceId,
-                              salonId: catalog.salonId,
+                              businessId: catalog.businessId,
                               depositAmountNpr: depAmt,
                             }),
                           );
                           const res = await initiateBookingDepositCheckout(slug, referenceId, {
-                            salonId: catalog.salonId,
+                            businessId: catalog.businessId,
                             gateway: gw,
                             depositAmountNpr: depAmt,
                             returnUrl,

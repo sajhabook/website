@@ -8,16 +8,7 @@ export type Timestamp =
       toMillis?: () => number;
     };
 
-export type BusinessType =
-  | "salon"
-  | "spa"
-  | "beauty_parlour"
-  | "barbershop"
-  | "nail_studio"
-  | "makeup_studio"
-  | "unisex_salon"
-  | "both"
-  | "other";
+export type BusinessType = string;
 export type SalonRole = "owner" | "manager" | "receptionist" | "staff";
 export type MemberStatus = "pending" | "active" | "suspended" | "left" | "inactive";
 export type SalonStatus = "trial" | "active" | "suspended" | "deactivated";
@@ -42,7 +33,7 @@ export interface UserProfile {
 }
 
 export interface UserMembership {
-  salonId: string;
+  businessId: string;
   salonName: string;
   slug: string;
   role: SalonRole;
@@ -52,21 +43,35 @@ export interface UserMembership {
   updatedAt: Timestamp;
 }
 
+export type DayOfWeek = "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
+
+export interface DayWorkingHours {
+  isOpen: boolean;
+  openTime: string;
+  closeTime: string;
+}
+
+export type WorkingHoursMap = Partial<Record<DayOfWeek, DayWorkingHours>>;
+
 export interface Salon {
   id: string;
   ownerId: string;
   name: string;
   slug: string;
   businessType: BusinessType;
+  businessTypeId?: string;
   description: string;
   contactPhone: string;
   contactEmail: string;
   address: string;
   city: string;
   province: string;
+  country?: string;
+  countryCode?: string;
   website: string;
+  workingHours?: WorkingHoursMap;
   timezone: "Asia/Kathmandu";
-  currency: "NPR";
+  currency: string;
   dateFormat: "DD/MM/YYYY";
   status: SalonStatus;
   planId: PlanId;
@@ -81,7 +86,7 @@ export interface Salon {
 
 export interface SalonMember {
   uid: string;
-  salonId: string;
+  businessId: string;
   fullName: string;
   email: string;
   phone: string;
@@ -105,7 +110,7 @@ export type WeeklySchedule = Record<WeekDayKey, DaySchedule>;
 
 export interface SalonService {
   id: string;
-  salonId: string;
+  businessId: string;
   name: string;
   durationMinutes: number;
   priceNpr: number;
@@ -119,7 +124,7 @@ export interface SalonService {
 
 export interface StaffLeave {
   id: string;
-  salonId: string;
+  businessId: string;
   memberId: string;
   staffName: string;
   startDate: string;
@@ -146,7 +151,7 @@ export type PaymentStatus = "unpaid" | "partially_paid" | "paid" | "refunded";
 
 export interface Customer {
   id: string;
-  salonId: string;
+  businessId: string;
   fullName: string;
   phone: string;
   email: string;
@@ -165,7 +170,7 @@ export interface Customer {
 
 export interface Appointment {
   id: string;
-  salonId: string;
+  businessId: string;
   customerId: string;
   customerName: string;
   customerPhone: string;
@@ -192,7 +197,7 @@ export interface Appointment {
 
 export interface AppointmentHistory {
   id: string;
-  salonId: string;
+  businessId: string;
   appointmentId: string;
   fromStatus: string;
   toStatus: string;
@@ -203,7 +208,7 @@ export interface AppointmentHistory {
 
 export interface OnlineBookingRequest {
   id: string;
-  salonId: string;
+  businessId: string;
   slug: string;
   serviceIds: string[];
   serviceNames: string[];
@@ -222,7 +227,7 @@ export interface OnlineBookingRequest {
 }
 
 export interface PublicSalonCatalog {
-  salonId: string;
+  businessId: string;
   slug: string;
   name: string;
   businessType: BusinessType;
@@ -269,7 +274,7 @@ export interface InvoiceItem {
 
 export interface Invoice {
   id: string;
-  salonId: string;
+  businessId: string;
   invoiceNumber: string;
   customerId: string;
   customerName: string;
@@ -294,7 +299,7 @@ export interface Invoice {
 
 export interface Payment {
   id: string;
-  salonId: string;
+  businessId: string;
   invoiceId: string;
   invoiceNumber: string;
   customerId: string;
@@ -334,7 +339,7 @@ export type WhatsAppMessageStatus =
 
 export interface WhatsAppConfig {
   id: string;
-  salonId: string;
+  businessId: string;
   provider: "wacrm";
   status: WhatsAppStatus;
   wabaId: string;
@@ -349,7 +354,7 @@ export interface WhatsAppConfig {
 
 export interface WhatsAppTemplate {
   id: string;
-  salonId: string;
+  businessId: string;
   name: string;
   purpose: WhatsAppTemplatePurpose;
   category: WhatsAppTemplateCategory;
@@ -362,7 +367,7 @@ export interface WhatsAppTemplate {
 
 export interface WhatsAppMessage {
   id: string;
-  salonId: string;
+  businessId: string;
   customerId: string;
   customerName: string;
   customerPhone: string;
@@ -392,7 +397,7 @@ export type WhatsAppJobStatus =
 
 export interface WhatsAppAutomation {
   id: string;
-  salonId: string;
+  businessId: string;
   trigger: WhatsAppAutomationTrigger;
   name: string;
   enabled: boolean;
@@ -405,7 +410,7 @@ export interface WhatsAppAutomation {
 
 export interface WhatsAppJob {
   id: string;
-  salonId: string;
+  businessId: string;
   ruleId: string;
   trigger: WhatsAppAutomationTrigger;
   entityType: "appointment" | "invoice";
@@ -426,7 +431,7 @@ export interface WhatsAppJob {
 
 export interface AuditLog {
   id: string;
-  salonId: string;
+  businessId: string;
   actorUid: string;
   actorName: string;
   action: string;
@@ -460,7 +465,7 @@ export type SubscriptionStatus =
 
 export interface Subscription {
   id: string;
-  salonId: string;
+  businessId: string;
   planId: PlanId;
   billingCycle: BillingCycle;
   status: SubscriptionStatus;
@@ -481,7 +486,7 @@ export interface PublicBusinessType {
 
 export interface SubscriptionPayment {
   id: string;
-  salonId: string;
+  businessId: string;
   salonName: string;
   planId: PlanId;
   billingCycle: BillingCycle;

@@ -106,7 +106,7 @@ export function getTodayIsoKathmandu(): string {
 }
 
 export async function submitOnlineBookingRequest(input: {
-  salonId: string;
+  businessId: string;
   slug: string;
   serviceIds: string[];
   serviceNames: string[];
@@ -125,7 +125,7 @@ export async function submitOnlineBookingRequest(input: {
 }
 
 export async function createPublicOnlineBooking(input: {
-  salonId: string;
+  businessId: string;
   slug: string;
   serviceIds: string[];
   serviceNames: string[];
@@ -198,7 +198,7 @@ export async function initiateBookingDepositCheckout(
   slug: string,
   bookingId: string,
   input: {
-    salonId: string;
+    businessId: string;
     gateway: "esewa" | "khalti";
     depositAmountNpr: number;
     returnUrl: string;
@@ -221,7 +221,7 @@ export async function verifyBookingDepositPayment(
   slug: string,
   bookingId: string,
   input: {
-    salonId: string;
+    businessId: string;
     gateway: "esewa" | "khalti";
     depositAmountNpr: number;
     data?: string;
