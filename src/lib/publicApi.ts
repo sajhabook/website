@@ -159,17 +159,8 @@ export interface PublicReview {
   createdAt?: string;
 }
 
-export interface PublicPortfolioItem {
-  id: string;
-  title: string;
-  category: string;
-  imageUrl: string;
-  caption: string;
-}
-
 export async function fetchPublicShowcase(slug: string): Promise<{
   reviews: PublicReview[];
-  portfolio: PublicPortfolioItem[];
   reviewCount: number;
   averageRating: number;
 }> {
@@ -232,17 +223,6 @@ export async function verifyBookingDepositPayment(
     `/api/public/businesses/${encodeURIComponent(slug)}/bookings/${encodeURIComponent(bookingId)}/deposit-verify`,
     { method: "POST", body: JSON.stringify(input) },
   );
-}
-
-export async function resolveDomainSlug(host: string): Promise<string | null> {
-  try {
-    const res = await publicFetch<{ slug: string | null }>(
-      `/api/public/resolve-domain?host=${encodeURIComponent(host)}`,
-    );
-    return res.slug;
-  } catch {
-    return null;
-  }
 }
 
 export async function submitContactInquiry(input: {

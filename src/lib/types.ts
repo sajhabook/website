@@ -112,11 +112,8 @@ export interface SalonService {
   id: string;
   businessId: string;
   name: string;
-  durationMinutes: number;
   priceNpr: number;
-  discountPriceNpr?: number;
   description: string;
-  staffIds?: string[];
   isActive: boolean;
   createdAt: Timestamp;
   updatedAt: Timestamp;
@@ -242,9 +239,7 @@ export interface PublicSalonCatalog {
   services: {
     id: string;
     name: string;
-    durationMinutes: number;
     priceNpr: number;
-    discountPriceNpr?: number;
     description: string;
   }[];
   staff: {

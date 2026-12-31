@@ -14,7 +14,6 @@ import {
   submitPublicReview,
   timeToMinutes,
   verifyBookingDepositPayment,
-  type PublicPortfolioItem,
   type PublicReview,
 } from "../lib/publicApi.ts";
 import type { PublicSalonCatalog } from "../lib/types.ts";
@@ -55,7 +54,6 @@ export function PublicBookingPage() {
   const [depositPaidNpr, setDepositPaidNpr] = useState<number | null>(null);
   const [depositBusy, setDepositBusy] = useState(false);
 
-  const [portfolio, setPortfolio] = useState<PublicPortfolioItem[]>([]);
   const [reviews, setReviews] = useState<PublicReview[]>([]);
   const [averageRating, setAverageRating] = useState(0);
   const [revName, setRevName] = useState("");
@@ -86,7 +84,6 @@ export function PublicBookingPage() {
     if (!slug) return;
     void fetchPublicShowcase(slug)
       .then((res) => {
-        setPortfolio(res.portfolio);
         setReviews(res.reviews);
         setAverageRating(res.averageRating);
       })
@@ -167,13 +164,8 @@ export function PublicBookingPage() {
     let duration = 0;
     let price = 0;
     for (const s of selectedServices) {
-      duration += s.durationMinutes;
-      price +=
-        s.discountPriceNpr &&
-        s.discountPriceNpr > 0 &&
-        s.discountPriceNpr < s.priceNpr
-          ? s.discountPriceNpr
-          : s.priceNpr;
+      duration += 30;
+      price += Number(s.priceNpr) || 0;
     }
     return {
       durationMinutes: Math.min(720, Math.max(5, duration || 30)),
@@ -212,7 +204,7 @@ export function PublicBookingPage() {
   };
 
   const canProceed = () => {
-    if (step === 0) return selectedServices.length > 0;
+    if (step === 0) return true;
     if (step === 1) return true;
     if (step === 2) return Boolean(date) && Boolean(preferredTime);
     return true;
@@ -237,10 +229,6 @@ export function PublicBookingPage() {
     }
     if (!PHONE_PATTERN.test(phone)) {
       setError("Enter a valid phone number (for example +977 98XXXXXXXX).");
-      return;
-    }
-    if (selectedServices.length === 0) {
-      setError("Select at least one service.");
       return;
     }
     if (!preferredTime || preferredTime.length !== 5) {
@@ -520,22 +508,17 @@ export function PublicBookingPage() {
                 {step === 0 ? (
                   <div className="space-y-4">
                     <h1 className="font-display text-lg font-semibold text-slate-900">
-                      Select services
+                      Select services <span className="text-xs font-normal text-slate-500">(optional)</span>
                     </h1>
                     {catalog.services.length === 0 ? (
                       <p className="text-sm text-slate-500">
-                        No services listed yet.
+                        No services listed yet. You can continue to book an appointment directly.
                       </p>
                     ) : (
                       <div className="divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
                         {catalog.services.map((svc) => {
                           const checked = serviceIds.includes(svc.id);
-                          const price =
-                            svc.discountPriceNpr &&
-                            svc.discountPriceNpr > 0 &&
-                            svc.discountPriceNpr < svc.priceNpr
-                              ? svc.discountPriceNpr
-                              : svc.priceNpr;
+                          const price = svc.priceNpr;
                           return (
                             <label
                               key={svc.id}
@@ -555,11 +538,6 @@ export function PublicBookingPage() {
                                 <div className="min-w-0">
                                   <p className="text-sm font-medium text-slate-900">
                                     {svc.name}
-                                  </p>
-                                  <p className="text-xs text-slate-500">
-                                    <span className="font-mono tabular-nums">
-                                      {svc.durationMinutes} min
-                                    </span>
                                   </p>
                                   {svc.description ? (
                                     <p className="text-xs text-slate-500 mt-1">
@@ -840,36 +818,8 @@ export function PublicBookingPage() {
           </div>
         )}
 
-        {/* Portfolio Gallery & Client Reviews */}
+        {/* Client Reviews */}
         <section className="mt-12 pt-8 border-t border-slate-200 space-y-8">
-          {portfolio.length > 0 ? (
-            <div className="space-y-4">
-              <h2 className="font-display text-lg font-semibold text-slate-900">
-                Our work & portfolio
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {portfolio.map((item) => (
-                  <div
-                    key={item.id}
-                    className="rounded-lg border border-slate-200 bg-white overflow-hidden"
-                  >
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      className="w-full h-40 object-cover"
-                    />
-                    <div className="p-3">
-                      <p className="text-xs font-semibold text-slate-900">{item.title}</p>
-                      {item.category ? (
-                        <p className="text-[11px] text-slate-500">{item.category}</p>
-                      ) : null}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
