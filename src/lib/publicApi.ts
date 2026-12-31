@@ -1,4 +1,8 @@
-import type { PublicBusinessType, PublicSalonCatalog, SubscriptionPlan } from "./types.ts";
+import type {
+  PublicBusinessType,
+  PublicSalonCatalog,
+  SubscriptionPlan,
+} from "./types.ts";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(
   /\/+$/,
@@ -6,7 +10,7 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(
 );
 
 export const DASHBOARD_URL = (
-  import.meta.env.VITE_DASHBOARD_URL || "http://localhost:3000"
+  import.meta.env.VITE_DASHBOARD_URL || "https://sajhabookdashboard.pages.dev"
 ).replace(/\/+$/, "");
 
 async function publicFetch<T>(path: string, init?: RequestInit): Promise<T> {
@@ -164,7 +168,9 @@ export async function fetchPublicShowcase(slug: string): Promise<{
   reviewCount: number;
   averageRating: number;
 }> {
-  return publicFetch(`/api/public/businesses/${encodeURIComponent(slug)}/showcase`);
+  return publicFetch(
+    `/api/public/businesses/${encodeURIComponent(slug)}/showcase`,
+  );
 }
 
 export async function submitPublicReview(
@@ -218,7 +224,12 @@ export async function verifyBookingDepositPayment(
     data?: string;
     pidx?: string;
   },
-): Promise<{ ok: boolean; alreadyVerified: boolean; depositAmountNpr: number; depositReference: string }> {
+): Promise<{
+  ok: boolean;
+  alreadyVerified: boolean;
+  depositAmountNpr: number;
+  depositReference: string;
+}> {
   return publicFetch(
     `/api/public/businesses/${encodeURIComponent(slug)}/bookings/${encodeURIComponent(bookingId)}/deposit-verify`,
     { method: "POST", body: JSON.stringify(input) },
