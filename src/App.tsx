@@ -1,5 +1,11 @@
 import { useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 import { ContactPage } from "./pages/ContactPage.tsx";
 import { FeaturesPage } from "./pages/FeaturesPage.tsx";
 import { LandingPage } from "./pages/LandingPage.tsx";

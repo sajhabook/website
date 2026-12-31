@@ -74,7 +74,11 @@ export function PublicHeader() {
           aria-controls="mobile-nav-menu"
           onClick={() => setMobileOpen((prev) => !prev)}
         >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {mobileOpen ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <Menu className="w-5 h-5" />
+          )}
         </button>
       </div>
 
